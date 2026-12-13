@@ -1,0 +1,28 @@
+ottonova settlements  -  commands   (READ-ONLY)
+============================================================
+Run these from the PaperPull folder (paperpull.bat on Windows,
+./paperpull on macOS). login.bat is the one double-click that stays.
+
+  Task            Command
+  --------------  ----------------------------------
+  Sign in         login.bat  /  ./login.command
+  Look (no d/l)   paperpull ottonova diagnose
+  Pilot (test)    paperpull ottonova pilot
+  Full run        paperpull ottonova all
+  Continue        paperpull ottonova resume
+  Re-check PDFs   paperpull ottonova verify
+  Plan names      paperpull ottonova dry-run
+
+FLOW:  login  ->  paperpull ottonova diagnose  ->  pilot  ->  all
+Sign in yourself, open Documents, keep the browser OPEN, do the code
+yourself.
+
+READ-ONLY: downloads the Service settlements (Leistungsabrechnungen)
+ottonova already generated. It NEVER opens a claim, submits a bill,
+changes a tariff, the bank details or the address, cancels a contract,
+starts a chat, or marks a document read or paid.
+
+Scope: settlements only. Policies, premium letters and certificates are
+handled elsewhere (#98).
+
+Your files: this folder (Leistungsabrechnungen\).

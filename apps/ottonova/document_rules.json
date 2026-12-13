@@ -1,0 +1,49 @@
+{
+  "_comment": "Editable rules mapping ottonova's document names to filename summaries. Case-insensitive regexes matched against the document's name, checked in order: tax, insurance, then statement. The portal's English names are Service settlement and the German ones Leistungsabrechnung (and, on older papers, Abrechnung); both get one summary so a settlement is filed the same way whatever language the portal was in when it arrived, and so the 2026 settlements already in Paperless keep their name. Everything else the portal holds (policies, premium letters, certificates, endorsements) is out of scope: ottonova_site.py keeps only the documents the portal types as a settlement.",
+  "tax_rules": [
+    {
+      "pattern": "steuerbescheinigung|jahresbescheinigung|\\bsteuer\\b",
+      "summary": "Steuerbescheinigung"
+    }
+  ],
+  "insurance_rules": [
+    {
+      "pattern": "versicherungspolice|versicherungsschein|\\bpolicy\\b|\\bpolicen?\\b",
+      "summary": "Versicherungspolice"
+    },
+    {
+      "pattern": "beitragsanpassung|beitrag",
+      "summary": "Beitragsmitteilung"
+    },
+    {
+      "pattern": "bescheinigung|certificate",
+      "summary": "Bescheinigung"
+    }
+  ],
+  "statement_rules": [
+    {
+      "pattern": "service\\s+settlement",
+      "summary": "Service settlement"
+    },
+    {
+      "pattern": "leistungsabrechnung",
+      "summary": "Service settlement"
+    },
+    {
+      "pattern": "\\babrechnung\\b",
+      "summary": "Service settlement"
+    },
+    {
+      "pattern": "erstattung|reimbursement",
+      "summary": "Erstattung"
+    }
+  ],
+  "skip_patterns": [
+    "widerrufsbelehrung",
+    "datenschutz",
+    "schufa",
+    "informationsblatt",
+    "beratungsdokumentation",
+    "arbeitgeberbescheinigung"
+  ]
+}
